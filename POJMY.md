@@ -324,7 +324,7 @@ Funkce nemusí mít žádný parametr, pak píšeme jen prázdné závorky: `don
 Funkce může mít i víc parametrů, oddělujeme je čárkou: `print(a, b)`, `circle(50, 90)`.
 
 **Dva druhy chování funkcí**
-Některé funkce něco **udělají**, mají nějaký efekt: `forward(100)` nakreslí čáru, `print("Ahoj")` vypíše text.
+Některé funkce něco **udělají**, mají nějaký efekt (říkáme mu vedlejší efekt): `forward(100)` nakreslí čáru, `print("Ahoj")` vypíše text.
 Jiné funkce něco **spočítají** a výsledek vrátí: `math.sqrt(16)` vrátí `4.0`.
 Funkce klidně může obojí: něco udělat i něco vrátit.
 
@@ -406,6 +406,57 @@ NameError: name 'pyramida' is not defined
 
 **Proč vlastní funkce**
 Když chceš na vrchol každé pyramidy vlajku, bez funkce ji musíš vložit do kódu tolikrát, kolik je pyramid. S funkcí ji přidáš jednou do těla funkce a mají ji všechny pyramidy.
+
+**Návratová hodnota vlastní funkce (return)**
+Vlastní funkce vrátí hodnotu příkazem `return`. Hodnota se předá ven tomu, kdo funkci zavolal: můžeme ji uložit do proměnné a dál s ní počítat, stejně jako s výsledkem `math.sqrt`.
+
+```python
+def cas_signalu(vzdalenost_km):
+    rychlost_svetla = 299792.458  # km/s
+    sekundy = vzdalenost_km / rychlost_svetla
+    hodiny = sekundy / 3600
+    return hodiny
+
+voyager = cas_signalu(25_900_000_000)
+print(2 * voyager)  # signál tam a zpátky: vypíše asi 48 hodin
+```
+
+**return a print**
+`print` výsledek jen **ukáže** na obrazovce. `return` ho **předá** ven z funkce. S výsledkem, který funkce jen vypsala, už dál počítat nejde:
+
+```python
+def cas_signalu(vzdalenost_km):
+    rychlost_svetla = 299792.458  # km/s
+    sekundy = vzdalenost_km / rychlost_svetla
+    hodiny = sekundy / 3600
+    print(hodiny)
+
+voyager = cas_signalu(25_900_000_000)  # vypíše 23.99...
+print(2 * voyager)                     # chyba
+```
+
+**Funkce bez return**
+Funkce, která nemá `return`, nic nevrací. Přesněji: vrací zvláštní hodnotu `None`, která znamená „nic“. V předchozím příkladu je proto ve `voyager` uloženo `None` a násobení skončí chybou:
+
+```
+TypeError: unsupported operand type(s) for *: 'int' and 'NoneType'
+```
+
+**Vedlejší efekt**
+Všechno, co funkce udělá kromě vrácení hodnoty: vypíše text, nakreslí čáru, změní barvu želvy.
+U želvích funkcí je vedlejší efekt jejich úkolem: `domecek()` má nakreslit domeček.
+U funkce, která má za úkol něco **spočítat**, je výstupem jen návratová hodnota a vedlejší efekt nechceme.
+
+Pravidlo: funkce, která má za úkol něco spočítat, nic nevypisuje. Výsledek vypíšeme až mimo funkci, třeba když si funkci zkoušíme:
+
+```python
+def cena_s_dph(cena_bez_dph):
+    dph = cena_bez_dph * 21 / 100
+    cena = cena_bez_dph + dph
+    return cena
+
+print(cena_s_dph(100))  # zkouška mimo funkci: vypíše 121.0
+```
 
 ---
 
