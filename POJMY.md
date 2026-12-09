@@ -28,11 +28,12 @@ print("druhý")
 ```
 Vypíše nejdřív `první`, potom `druhý`.
 
-**Výstup**
+**Výpis programu**
 To, co program vypíše. Ve VS Code ho najdeš v okně terminálu ve spodní části obrazovky.
+Pozor, neplést s výstupem funkce: ten je návratová hodnota (viz sekce Funkce). Vypisování je vedlejší efekt.
 
 **print**
-Funkce, která vypíše hodnotu na výstup. Umí vypsat text i číslo.
+Funkce, která vypíše hodnotu do terminálu. Umí vypsat text i číslo. Vypsání je vedlejší efekt funkce `print`, žádnou hodnotu nevrací.
 
 ```python
 print("Ahoj")
@@ -307,6 +308,15 @@ print(odmocnina)  # vypíše 4.0
 
 `math.sqrt(x)` vrátí odmocninu z `x`.
 
+**scipy**
+Modul s vědeckými výpočty a fyzikálními konstantami. Na rozdíl od `math` není součástí základního Pythonu, v učebně je ale nainstalovaný. Rychlost světla (v m/s) z něj naimportujeme takhle:
+
+```python
+from scipy.constants import speed_of_light
+
+print(speed_of_light)  # vypíše 299792458.0
+```
+
 **round**
 Funkce, která zaokrouhlí číslo. Je součástí Pythonu, nic importovat nemusíme.
 `round(1.41421, 2)` vrátí `1.41`, tedy číslo zaokrouhlené na 2 desetinná místa.
@@ -411,8 +421,10 @@ Když chceš na vrchol každé pyramidy vlajku, bez funkce ji musíš vložit do
 Vlastní funkce vrátí hodnotu příkazem `return`. Hodnota se předá ven tomu, kdo funkci zavolal: můžeme ji uložit do proměnné a dál s ní počítat, stejně jako s výsledkem `math.sqrt`.
 
 ```python
+from scipy.constants import speed_of_light
+
 def cas_signalu(vzdalenost_km):
-    rychlost_svetla = 299792.458  # km/s
+    rychlost_svetla = speed_of_light / 1000  # z m/s na km/s
     sekundy = vzdalenost_km / rychlost_svetla
     hodiny = sekundy / 3600
     return hodiny
@@ -425,8 +437,10 @@ print(2 * voyager)  # signál tam a zpátky: vypíše asi 48 hodin
 `print` výsledek jen **ukáže** na obrazovce. `return` ho **předá** ven z funkce. S výsledkem, který funkce jen vypsala, už dál počítat nejde:
 
 ```python
+from scipy.constants import speed_of_light
+
 def cas_signalu(vzdalenost_km):
-    rychlost_svetla = 299792.458  # km/s
+    rychlost_svetla = speed_of_light / 1000  # z m/s na km/s
     sekundy = vzdalenost_km / rychlost_svetla
     hodiny = sekundy / 3600
     print(hodiny)
