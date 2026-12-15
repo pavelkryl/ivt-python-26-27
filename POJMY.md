@@ -1,6 +1,6 @@
 # Slovníček pojmů – Úvod do programování
 
-Pojmy z lekcí 1–8. Slovníček se bude průběžně doplňovat.
+Pojmy z lekcí 1–11. Slovníček se bude průběžně doplňovat.
 
 ---
 
@@ -331,7 +331,7 @@ Pojmenovaný nástroj, který něco udělá nebo spočítá. Hotové funkce za n
 **Parametr (vstup funkce)**
 Hodnota, kterou funkci předáme v závorkách. U `forward(100)` je parametrem `100`.
 Funkce nemusí mít žádný parametr, pak píšeme jen prázdné závorky: `done()`.
-Funkce může mít i víc parametrů, oddělujeme je čárkou: `print(a, b)`, `circle(50, 90)`.
+Funkce může mít i víc parametrů, oddělujeme je čárkou: `print(a, b)`, `circle(50, 90)`, `round(1.41421, 2)`.
 
 **Dva druhy chování funkcí**
 Některé funkce něco **udělají**, mají nějaký efekt (říkáme mu vedlejší efekt): `forward(100)` nakreslí čáru, `print("Ahoj")` vypíše text.
@@ -407,6 +407,60 @@ Funkci zavoláme tak, že napíšeme její název a za něj závorky: `pyramida(
 Závorky za názvem funkce. Teprve ony funkci zavolají. Bez závorek (`pyramida`) se funkce nezavolá, nic se nestane a Python přitom nehlásí chybu.
 Do závorek napíšeme vstup (parametr), pokud ho funkce má. Pokud ne, zůstanou prázdné, jako u `done()` nebo `pyramida()`.
 
+**Parametr vlastní funkce**
+Vstup vlastní funkce. V definici napíšeme do závorek název parametru. Při volání se hodnota ze závorek uloží do parametru a v těle funkce s ním pracujeme jako s proměnnou.
+
+```python
+from turtle import *
+
+def ctverec(strana):
+    for i in range(4):
+        forward(strana)
+        left(90)
+
+ctverec(50)
+ctverec(100)
+
+done()
+```
+Při prvním volání má `strana` hodnotu 50, při druhém 100. Jedna šablona tak nakreslí čtverce různých velikostí.
+
+**Hlavička funkce**
+První řádek definice funkce: klíčové slovo `def`, název funkce, v závorkách parametry a na konci dvojtečka. Například `def ctverec(strana):`.
+
+**Dokumentace funkce**
+Text ve trojitých uvozovkách hned pod hlavičkou. Popisuje, co funkce dělá. U želvích funkcí také píšeme, kde želva začíná a kde skončí. VS Code dokumentaci ukáže, když najedeš myší na název funkce. Kdo funkci používá, nemusí číst její tělo.
+
+```python
+def domecek(sirka):
+    """
+    Nakreslí domeček se střechou, strana střechy je stejně dlouhá jako šířka.
+    Začíná v levém dolním rohu, želva míří doprava.
+    Skončí v pravém dolním rohu, želva míří doprava.
+    """
+    ...
+```
+
+**Parametr existuje jen uvnitř funkce**
+Mimo funkci parametr neexistuje:
+
+```python
+from turtle import *
+
+def ctverec(strana):
+    for i in range(4):
+        forward(strana)
+        left(90)
+
+ctverec(50)
+print(strana)
+```
+Nakreslí čtverec a pak skončí chybou:
+
+```
+NameError: name 'strana' is not defined
+```
+
 **Nejdřív definice, pak volání**
 Program se provádí shora dolů. Když funkci zavoláme dřív, než je definovaná, skončí to chybou:
 
@@ -471,6 +525,49 @@ def cena_s_dph(cena_bez_dph):
 
 print(cena_s_dph(100))  # zkouška mimo funkci: vypíše 121.0
 ```
+
+**Více parametrů**
+Vlastní funkce může mít víc parametrů. V hlavičce i při volání je oddělujeme čárkou. Tady je sazba DPH druhým parametrem a zapisujeme ji v procentech:
+
+```python
+def cena_s_dph(cena_bez_dph, sazba_dph):
+    dph = cena_bez_dph * sazba_dph / 100
+    cena = cena_bez_dph + dph
+    return cena
+
+print(cena_s_dph(250, 21))  # vypíše 302.5
+print(cena_s_dph(250, 25))  # vypíše 312.5
+```
+
+**Pořadí parametrů**
+Hodnoty se do parametrů přiřadí **podle pořadí**, ne podle názvu: první hodnota do prvního parametru, druhá do druhého.
+Když pořadí prohodíme, Python nehlásí žádnou chybu, jen je výsledek špatně:
+
+```python
+print(cena_s_dph(25, 250))  # vypíše 87.5, cena je 25 a sazba 250 %
+```
+
+**Funkce volá funkci**
+V těle funkce můžeme zavolat jinou funkci a použít její návratovou hodnotu. Co už jedna funkce umí spočítat, nemusíme v druhé počítat znovu.
+
+```python
+from scipy.constants import speed_of_light
+
+def cas_signalu(vzdalenost_km):
+    rychlost_svetla = speed_of_light / 1000  # z m/s na km/s
+    sekundy = vzdalenost_km / rychlost_svetla
+    hodiny = sekundy / 3600
+    return hodiny
+
+def cas_odpovedi(vzdalenost_km, zpracovani_h):
+    tam = cas_signalu(vzdalenost_km)
+    tam_a_zpet = tam * 2
+    celkem = tam_a_zpet + zpracovani_h
+    return celkem
+
+print(cas_odpovedi(25_900_000_000, 1))  # vypíše asi 49 hodin
+```
+Funkce `cas_odpovedi` spočítá, za jak dlouho přijde od Voyageru odpověď: signál tam, zpracování na sondě (tady 1 hodina) a signál zpátky.
 
 ---
 
